@@ -1,1 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار STCP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            background-color: #f4f4f9;
+            text-align: center;
+        }
+        .question-container {
+            margin-top: 50px;
+        }
+        .choices {
+            margin-top: 20px;
+        }
+        .button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .result {
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>اختبار STCP التدريب</h1>
+
+    <div id="quiz" class="question-container">
+        <p id="question"></p>
+        <div id="choices" class="choices"></div>
+        <button class="button" onclick="nextQuestion()">التالي</button>
+    </div>
+
+    <div id="result" class="result" style="display: none;">
+        <p>لقد حصلت على <span id="score"></span> من 10!</p>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "ما هو عاصمة المملكة العربية السعودية؟",
+                choices: ["الرياض", "جدة", "مكة", "الدمام"],
+                correctAnswer: "الرياض"
+            },
+            {
+                question: "متى تم تأسيس المملكة العربية السعودية؟",
+                choices: ["1932", "1900", "1950", "2000"],
+                correctAnswer: "1932"
+            },
+            {
+                question: "من هو مؤسس المملكة العربية السعودية؟",
+                choices: ["الملك عبد الله", "الملك سعود", "الملك فيصل", "الملك عبد العزيز"],
+                correctAnswer: "الملك عبد العزيز"
+            },
+            // أضف المزيد من الأسئلة هنا...
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+            document.getElementById('question').textContent = question.question;
+            const choicesContainer = document.getElementById('choices');
+            choicesContainer.innerHTML = '';
+
+            question.choices.forEach(choice => {
+                const button = document.createElement('button');
+                button.textContent = choice;
+                button.className = 'button';
+                button.onclick = () => checkAnswer(choice);
+                choicesContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(answer) {
+            const correctAnswer = questions[currentQuestionIndex].correctAnswer;
+            if (answer === correctAnswer) {
+                score++;
+            }
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz').style.display = 'none';
+            const resultElement = document.getElementById('result');
+            resultElement.style.display = 'block';
+            document.getElementById('score').textContent = score;
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
 
